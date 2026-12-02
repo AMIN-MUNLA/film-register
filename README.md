@@ -1,28 +1,49 @@
-# Filmregister
+# Film Register
 
-Filmregister är ett mindre kommandoradsprogram skrivet i Python. Programmet
-lagrar filmer som objekt och låter användaren lägga till, visa och söka efter
-filmer genom en meny.
+A small Python command-line application for managing a movie catalogue. The project demonstrates object-oriented programming, input validation and menu-driven control flow. The application interface is in Swedish.
 
-## Funktioner
+## Features
 
-- Lägg till en film med titel, genre och år.
-- Visa alla registrerade filmer.
-- Sök efter en film eller en del av en filmtitel.
-- Hantera tom inmatning, felaktiga årtal och ogiltiga menyval.
+- Add movies with a title, genre and release year.
+- Display all registered movies.
+- Search by full or partial title (case-insensitive).
+- Validate required fields, integer years (1888–2100) and menu selections.
+- Handle empty catalogues and searches with no matches.
 
-## Köra programmet
+## Getting started
 
-Python 3 krävs. Öppna en terminal i projektmappen och kör:
+Requires Python 3. No third-party dependencies.
 
 ```bash
-python3 main.py
+git clone https://github.com/AMIN-MUNLA/film-register.git
+cd film-register
+python main.py
 ```
 
-## Programmets struktur
+On systems where Python 3 is invoked as `python3`, use `python3 main.py` instead.
 
-- Klassen `Movie` representerar en film.
-- Listan `movies` lagrar de filmobjekt som skapas.
-- Funktionerna ansvarar för inmatning, validering, menyhantering och programmets
-  olika funktioner.
-- En `while`-loop håller menyn aktiv tills användaren väljer att avsluta.
+## Project structure
+
+| Component | Responsibility |
+| --- | --- |
+| `Movie` | Represents a movie and displays its details. |
+| `read_required_text`, `read_year` | Validate user input. |
+| `add_movie`, `show_movies`, `search_movies` | Implement catalogue operations. |
+| Main menu loop | Dispatches operations until the user exits. |
+
+## Manual verification checklist
+
+- Add a valid movie and display it.
+- Search using a partial title with different capitalization.
+- Enter an empty title, a non-numeric year or an out-of-range year.
+- Try an invalid menu option and exit normally.
+
+These are suggested manual checks, not automated test results.
+
+## Limitations
+
+Movies are stored in memory only. Data is lost when the application exits. No database or external service is required.
+
+## Technologies
+
+Python · OOP · CLI · Input validation
